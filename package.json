@@ -1,0 +1,27 @@
+{
+  "name": "s-package",
+  "version": "1.0.8",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "scripts": {
+    "build:cjs": "babel src --out-dir dist/cjs --extensions .js,.jsx",
+    "build:esm": "babel src --out-dir dist/esm --extensions .js,.jsx",
+    "build": "npm run build:cjs && npm run build:esm"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.4",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/preset-react": "^7.27.1"
+  }
+}
